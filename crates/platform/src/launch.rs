@@ -62,6 +62,20 @@ pub fn open(path: &str) {
     dispatch(path.to_owned(), None);
 }
 
+/// Opens `path` with the "runas" verb, so Windows shows the UAC prompt.
+pub fn open_elevated(path: &str) {
+    let path = path.to_owned();
+    off_thread(move || {
+        let target = HSTRING::from(path.as_str());
+        let mut exec = shell_options(&target, None);
+        exec.lpVerb = w!("runas");
+        match unsafe { ShellExecuteExW(&mut exec) } {
+            Ok(()) => crate::log::line("launch", "Elevated launch accepted"),
+            Err(error) => crate::log::line("launch", &format!("Elevated launch failed: {error}")),
+        }
+    });
+}
+
 pub fn is_start_open() -> bool {
     let mut pid = 0u32;
     unsafe {

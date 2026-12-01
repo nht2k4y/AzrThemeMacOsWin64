@@ -2032,7 +2032,7 @@ impl Bar {
             501 => keys::chord(&[keys::CTRL, 0xBB]),
             502 => keys::chord(&[keys::CTRL, 0xBD]),
             503 => keys::chord(&[keys::CTRL, 0x30]),
-            700 => launch::open("https://github.com/Ericismee/Azr/issues/4"),
+            700 => launch::open("https://github.com/nht2k4y/AzrThemeMacOsWin64/issues"),
             _ => {}
         }
     }

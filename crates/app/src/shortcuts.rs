@@ -65,8 +65,9 @@ impl Controller {
     }
 
     fn sync_windows(&mut self, settings: &Settings) {
-        let enabled =
-            settings.launchpad_key == 1 && settings.shortcuts[Command::Launchpad.index()].is_none();
+        let enabled = settings.win_key_search
+            || (settings.launchpad_key == 1
+                && settings.shortcuts[Command::Launchpad.index()].is_none());
         if self.windows_key != enabled {
             crate::launchpad::bind_windows_key(self.hwnd, enabled);
             self.windows_key = enabled;
@@ -170,6 +171,7 @@ pub fn configured_label(command: Command) -> String {
     let settings = prefs::get();
     if command == Command::Launchpad
         && settings.launchpad_key == 1
+        && !settings.win_key_search
         && settings.shortcuts[command.index()].is_none()
     {
         return prefs::tr("Windows key").to_owned();

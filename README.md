@@ -1,100 +1,92 @@
 <div align="center">
 <img src="./assets/brand/azr-liquid-glass.png" width="144" alt="Azr Logo">
-<h1>Azr</h1>
-<p>Desktop customization for Windows 11.</p>
+<h1>Azr — Zane's personal edition</h1>
+<p>macOS-style desktop customization for Windows 11.</p>
 
 [English](README.md) · [Tiếng Việt](README.vi.md)
 
-[![Build](https://github.com/Ericismee/Azr/actions/workflows/ci.yml/badge.svg)](https://github.com/Ericismee/Azr/actions/workflows/ci.yml)
-[![Stars](https://img.shields.io/github/stars/Ericismee/Azr?style=flat)](https://github.com/Ericismee/Azr/stargazers)
-[![Forks](https://img.shields.io/github/forks/Ericismee/Azr?style=flat)](https://github.com/Ericismee/Azr/forks)
-[![Downloads](https://img.shields.io/github/downloads/Ericismee/Azr/total?style=flat&label=downloads)](https://github.com/Ericismee/Azr/releases)
+[![Build](https://github.com/nht2k4y/AzrThemeMacOsWin64/actions/workflows/ci.yml/badge.svg)](https://github.com/nht2k4y/AzrThemeMacOsWin64/actions/workflows/ci.yml)
 ![Windows 11](https://img.shields.io/badge/Windows-11-0078D4)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-64748b)](LICENSE.md)
 </div>
 
-Azr is a desktop customization app for **Windows 11**, inspired by macOS. It adds a Dock, Dynamic Island, menu bar, quick controls, and desktop widgets, with appearance settings you can adjust to suit your workflow. Available in English and Vietnamese.
+> **This is a personal fork.** Azr is created by **[Ericismee](https://github.com/Ericismee)**; the original source lives at **[github.com/Ericismee/Azr](https://github.com/Ericismee/Azr)**. All credit and copyright for Azr belong to the original author. This repository is **Zane**'s ([nht2k4y](https://github.com/nht2k4y)) version, modified to suit personal preferences. It is not an official release and is not affiliated with the author.
 
-**[Download the latest release](https://github.com/Ericismee/Azr/releases/latest)** · [Share your desktop](https://github.com/Ericismee/Azr/discussions/3) · [Screenshots](#screenshots) · [Tiếng Việt](README.vi.md)
+Azr is a desktop customization app for **Windows 11**, inspired by macOS: a Dock, Dynamic Island, menu bar, quick controls, desktop widgets, Launchpad and Quick Search. Available in English and Vietnamese.
 
-## Main features
+## What this edition changes
 
-- **Dock and Launchpad:** Access frequently used apps, browse your applications, and open Downloads or Recycle Bin. Customize icon appearance and enable magnification on hover.
-- **Dynamic Island:** View the clock and access music controls, a timer, and a file shelf. Expand the panel to interact with it, then return it to a compact view.
-- **Menu bar and quick controls:** View system status and access sound, display, and connectivity controls. Arrange the controls around the settings you use most.
-- **Desktop widgets:** Keep a clock, calendar, battery status, and system usage visible on your desktop.
-- **Search and window tools:** Find applications, switch between windows, and assign actions to screen corners.
-- **Appearance customization:** Choose light or dark themes, glass surfaces, transparency, colors, and icon styles. Adjust the Dock, icon corners, and menu logo using a built-in symbol or your own image.
+- **Web apps get their own Dock icon.** Web apps installed from Chrome, Edge or Brave (such as Messenger) show as separate apps on the Dock, as they do on the Windows taskbar, instead of being grouped with the browser.
+- **Windows key opens Quick Search.** New option under *Settings → Quick Search → Windows key opens Quick Search*. When on, a lone Windows key press opens Azr's Quick Search instead of Start; combinations such as Win+S, Win+X and Win+R keep working. Off by default.
+- **Windows' own right-click menu in Quick Search and Launchpad.** Right-clicking an app or file shows the real Windows context menu: *Run as administrator*, *Open file location*, *Pin to Start*, *Uninstall*, and so on. Files also get an *Open file location* item.
+- **Run as administrator from the keyboard.** Press **Ctrl+Shift+Enter**, or **Ctrl+Shift+click** a result, to start it elevated, just like Windows Start.
+
+Everything else is unchanged from the original.
+
+## Main features (from the original)
+
+- **Dock and Launchpad:** Access frequently used apps, browse your applications, and open Downloads or Recycle Bin, with hover magnification and icon customization.
+- **Dynamic Island:** Clock, music controls, a timer and a file shelf.
+- **Menu bar and quick controls:** System status plus sound, display and connectivity controls.
+- **Desktop widgets:** Clock, calendar, battery status and system usage.
+- **Search and window tools:** Find applications, switch windows and assign actions to screen corners.
+- **Appearance customization:** Light or dark themes, glass surfaces, transparency, colors, icon styles, Dock shape and menu logo.
 
 ## Screenshots
 
 <details>
-<summary>Click to view screenshots</summary>
+<summary>Click to view screenshots (from the original project)</summary>
 
 <p align="center">
 <a href="docs/assets/settings-appearance.png"><img src="docs/assets/settings-appearance-preview.jpg" alt="Azr appearance settings"></a>
-<br><em>Figure 1. Azr settings on the desktop.</em>
+<br><em>Figure 1. Azr settings.</em>
 </p>
 
 <p align="center">
 <a href="docs/assets/quick-controls.png"><img src="docs/assets/quick-controls-preview.jpg" alt="Quick controls"></a>
-<br><em>Figure 2. Azr quick controls in use.</em>
+<br><em>Figure 2. Quick controls.</em>
 </p>
 
 <p align="center">
 <a href="docs/assets/dynamic-island-media.png"><img src="docs/assets/dynamic-island-media-preview.jpg" alt="Dynamic Island media controls"></a>
-<br><em>Figure 3. Dynamic Island on the desktop.</em>
+<br><em>Figure 3. Dynamic Island.</em>
 </p>
 
 <p align="center">
 <a href="docs/assets/launchpad.png"><img src="docs/assets/launchpad-preview.jpg" alt="Launchpad"></a>
-<br><em>Figure 4. Azr Launchpad with installed apps.</em>
+<br><em>Figure 4. Launchpad.</em>
 </p>
 
 <p align="center">
 <a href="docs/assets/quick-search.png"><img src="docs/assets/quick-search-preview.jpg" alt="Quick Search"></a>
-<br><em>Figure 5. Quick Search shown on the desktop.</em>
+<br><em>Figure 5. Quick Search.</em>
 </p>
 
 </details>
 
-*What does Azr look like on your desktop? [Share your setup](https://github.com/Ericismee/Azr/discussions/3).*
-## Resource usage
+## Install and run
 
-![Azr processes in Task Manager](docs/assets/process-memory.png)
+This edition is meant to be **built from source** (see the [build guide](docs/BUILD.md)). If this repository has [Releases](https://github.com/nht2k4y/AzrThemeMacOsWin64/releases), you can download the portable ZIP there: extract the whole archive, then open `azr.exe`.
 
-In this Task Manager snapshot, Azr shows **6.6 MB** of memory and **0.1% CPU**, while its recovery companion shows **0.6 MB** and **0% CPU**—about **7.2 MB combined at that moment**. This is a single observation, not a benchmark or a fixed requirement. Usage changes with your setup and activity, and the displayed figures do not include every graphics or system memory cost. Download size is separate from runtime RAM.
+Notes:
 
-## Download and run
-
-Use the installer for your edition of Windows. These links follow the [latest stable release](https://github.com/Ericismee/Azr/releases/latest).
-
-- **[Windows 11 x64 installer](https://github.com/Ericismee/Azr/releases/latest/download/Azr-Setup-Windows11-x64.exe)** is the recommended download for Windows 11.
-- **[Windows 10 22H2 x64 installer](https://github.com/Ericismee/Azr/releases/latest/download/Azr-Setup-Windows10-x64.exe)** is a compatibility preview for build 19045. Testing on Windows 10 itself is still pending.
-- **[Portable ZIP for x64](https://github.com/Ericismee/Azr/releases/latest/download/Azr-Windows-x64-Portable.zip)** contains both executables, DLLs, fonts, and branding. Extract the whole archive before opening `azr.exe`.
-
-The installers include the required Visual C++ DLLs and install for the current user in `%LOCALAPPDATA%\Programs\Azr`. All packages target x64 Intel and AMD systems. The executables are unsigned. Use [`SHA256SUMS.txt`](https://github.com/Ericismee/Azr/releases/latest/download/SHA256SUMS.txt) to verify your download. See the [build guide](docs/BUILD.md) for source builds.
+- The executables are **unsigned**. Windows (Smart App Control / SmartScreen) may block or warn about them.
+- The in-app **Check for updates** button fetches new versions from [this repository's Releases](https://github.com/nht2k4y/AzrThemeMacOsWin64/releases).
 
 ## Configuration and privacy
 
-Autostart, taskbar takeover, clipboard history, online lyrics, and local file sharing are **off by default**. Your settings live in `%APPDATA%\Azr`. The companion process helps restore the taskbar when takeover is enabled and Azr stops unexpectedly.
+Autostart, taskbar takeover, clipboard history, online lyrics, local file sharing and the Windows key option are all **off by default**. Settings live in `%APPDATA%\Azr`. The companion process helps restore the taskbar if takeover is enabled and Azr stops unexpectedly.
 
-Online lyrics use an external service. Local file sharing uses unencrypted HTTP and should only be enabled on a trusted network. For a first trial, Windows Sandbox is a convenient option. Uninstall the Setup version through Windows Settings → Apps → Installed apps → Azr. For the portable version, disable autostart, exit the app, and delete the extracted folder. Remove the profile separately if you also want to erase settings.
+Online lyrics use an external service. Local file sharing uses unencrypted HTTP and should only be enabled on a trusted network. To remove the portable version, disable autostart, exit the app and delete the extracted folder; also delete `%APPDATA%\Azr` if you want to erase settings.
 
-## Feedback and contributions
+## Reporting problems
 
-Share a screenshot and your favorite settings in the [Desktop Showcase](https://github.com/Ericismee/Azr/discussions/3). Join [Discussions](https://github.com/Ericismee/Azr/discussions) for questions and ideas, or open an [Issue](https://github.com/Ericismee/Azr/issues) to report a reproducible bug.
+Report bugs or suggestions in [this repository's Issues](https://github.com/nht2k4y/AzrThemeMacOsWin64/issues).
 
-If Azr has earned a place on your desktop, consider starring the repository so you can find it again.
+## License and credits
 
-[![Star history](https://api.star-history.com/svg?repos=Ericismee/Azr&type=Date)](https://www.star-history.com/#Ericismee/Azr&Date)
+- Azr © [Ericismee](https://github.com/Ericismee) — original source: [github.com/Ericismee/Azr](https://github.com/Ericismee/Azr).
+- This modified edition by Zane ([nht2k4y](https://github.com/nht2k4y)) is distributed under the same **[PolyForm Noncommercial 1.0.0](LICENSE.md)** license: **noncommercial use only**. Anyone redistributing it must include this license.
+- [Third-party components](legal/THIRD-PARTY-LICENSES.md).
 
-## License
-
-[PolyForm Noncommercial 1.0.0](LICENSE.md) · [Third-party components](legal/THIRD-PARTY-LICENSES.md)
-
-Azr is an independent Windows project, not affiliated with Apple or Microsoft. Its glass effects are implemented for Windows.
-
-<p align="center">
-  <a href="https://ericismee.github.io/Azr/"><img src="docs/assets/buy-me-a-coffee.svg" width="280" alt="Buy me a coffee — Support Azr"></a>
-</p>
+Azr is an independent Windows project, not affiliated with Apple or Microsoft.

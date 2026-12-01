@@ -17,14 +17,14 @@
 #endif
 
 [Setup]
-AppId={{B35F3A75-BE5C-4A91-9962-EAC9CC889BC3}
+AppId={{B83BBDFD-A45D-4229-8ED9-4EF8FE04033A}
 AppName=Azr
 AppVersion={#AzrVersion}
 #ifdef Windows10Preview
 AppVerName=Azr {#AzrVersion} (Windows 10 Compatibility Preview)
 #endif
-AppPublisher=Ericismee
-AppPublisherURL=https://github.com/Ericismee/Azr
+AppPublisher=Zane
+AppPublisherURL=https://github.com/nht2k4y/AzrThemeMacOsWin64
 DefaultDirName={localappdata}\Programs\Azr
 DefaultGroupName=Azr
 DisableProgramGroupPage=yes
@@ -63,7 +63,7 @@ Source: "{#PayloadDir}\fonts\*"; DestDir: "{app}\fonts"; Flags: ignoreversion
 Source: "{#PayloadDir}\brand\azr-liquid-glass.png"; DestDir: "{app}\brand"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Azr"; Filename: "{app}\azr.exe"; Parameters: "--open-settings"; WorkingDir: "{app}"; IconFilename: "{app}\azr.exe"; AppUserModelID: "Ericismee.Azr"
+Name: "{autoprograms}\Azr"; Filename: "{app}\azr.exe"; Parameters: "--open-settings"; WorkingDir: "{app}"; IconFilename: "{app}\azr.exe"; AppUserModelID: "nht2k4y.Azr"
 Name: "{autodesktop}\Azr"; Filename: "{app}\azr.exe"; Parameters: "--open-settings"; WorkingDir: "{app}"; IconFilename: "{app}\azr.exe"; Tasks: desktopicon
 
 [Run]

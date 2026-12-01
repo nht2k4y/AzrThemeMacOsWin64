@@ -29,6 +29,7 @@ pub mod recent;
 pub mod recycle;
 pub mod sendsrv;
 pub mod shell;
+pub mod shellmenu;
 pub mod startup;
 pub mod sys;
 pub mod text;

@@ -154,6 +154,12 @@ unsafe extern "system" fn each(hwnd: HWND, lparam: LPARAM) -> BOOL {
             Some(id) => super::identity::shell_path(&id),
             None => format!("{path}?{title}"),
         };
+    } else if let Some(id) =
+        super::identity::aumid(hwnd.0 as isize).filter(|id| super::identity::is_web_app(id))
+    {
+        // Web apps installed from Chrome/Edge/Brave (PWAs) run as the browser's
+        // exe but carry their own AppUserModelID, so treat them as separate apps.
+        path = super::identity::shell_path(&id);
     }
     let name = super::names::friendly(&path);
     ctx.out.push(Win {

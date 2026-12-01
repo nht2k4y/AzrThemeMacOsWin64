@@ -170,7 +170,6 @@ enum Action {
     CheckUpdates,
     InstallUpdate,
     ProjectCommunity,
-    ProjectSupport,
     MainDisplay(u8),
     Takeover,
     QuickPower,
@@ -188,6 +187,7 @@ enum Action {
     Clock24,
     DesktopButton,
     TrayButton,
+    WinKeySearch,
     BarStyle(u8),
     HotCycle(usize),
     HotAction(usize, azr_core::settings::HotAction),
@@ -1586,7 +1586,7 @@ impl Win {
                     let center = lx + inner * d / 2.0;
                     self.text(c, "Azr", center, cy + 73.0 * d, 21.0, 700, look.fg, 1.0, 1);
                     let version = format!(
-                        "{} {}  ·  Ericismee",
+                        "{} {}  ·  Zane",
                         prefs::tr("Version"),
                         env!("CARGO_PKG_VERSION")
                     );
@@ -1603,7 +1603,7 @@ impl Win {
                     );
                 }
                 RowDef::ProjectLink(title, subtitle, glyph, action) => {
-                    let primary = matches!(action, Action::ProjectRepo | Action::ProjectSupport);
+                    let primary = matches!(action, Action::ProjectRepo);
                     let tile = if primary { accent } else { look.fg };
                     self.rect(
                         c,
@@ -2475,28 +2475,20 @@ impl Win {
                 (None, vec![RowDef::Brand, update_row()]),
                 (
                     Some("GitHub"),
-                    vec![
-                        RowDef::ProjectLink(
-                            prefs::tr("Open Azr on GitHub"),
-                            prefs::tr("Ericismee/Azr · Star the project if you enjoy Azr"),
-                            "\u{E734}",
-                            Action::ProjectRepo,
-                        ),
-                        RowDef::ProjectLink(
-                            prefs::tr("Share your desktop"),
-                            prefs::tr("See what others made and join the conversation"),
-                            "\u{E902}",
-                            Action::ProjectCommunity,
-                        ),
-                    ],
+                    vec![RowDef::ProjectLink(
+                        prefs::tr("Open Zane's edition on GitHub"),
+                        "nht2k4y/AzrThemeMacOsWin64",
+                        "\u{E734}",
+                        Action::ProjectRepo,
+                    )],
                 ),
                 (
-                    Some(prefs::tr("Support the developer")),
+                    Some(prefs::tr("Credits")),
                     vec![RowDef::ProjectLink(
-                        prefs::tr("Open support website"),
-                        "ericismee.github.io/Azr",
-                        "\u{EB51}",
-                        Action::ProjectSupport,
+                        prefs::tr("Based on Azr by Ericismee"),
+                        "github.com/Ericismee/Azr",
+                        "\u{E902}",
+                        Action::ProjectCommunity,
                     )],
                 ),
             ],
@@ -2504,6 +2496,11 @@ impl Win {
                 let mut rows =
                     vec![self.shortcut_row("Open Quick Search", ShortcutCommand::Search)];
                 rows.extend(self.shortcut_help_row());
+                rows.push(RowDef::Toggle(
+                    prefs::tr("Windows key opens Quick Search"),
+                    s.win_key_search,
+                    Action::WinKeySearch,
+                ));
                 rows.push(RowDef::Toggle(
                     prefs::tr("Clipboard history in Quick Search"),
                     s.clipboard_history,
@@ -3522,15 +3519,13 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> 
                 Some(Action::MinEffect(v)) => prefs::update(|s| s.min_effect = v),
                 Some(Action::MainDisplay(id)) => prefs::update(|s| s.main_display = id),
                 Some(Action::ProjectRepo) => {
-                    azr_platform::launch::open("https://github.com/Ericismee/Azr")
+                    azr_platform::launch::open("https://github.com/nht2k4y/AzrThemeMacOsWin64")
                 }
                 Some(Action::CheckUpdates) => crate::updates::check(),
                 Some(Action::InstallUpdate) => crate::updates::install(),
                 Some(Action::ProjectCommunity) => {
-                    azr_platform::launch::open("https://github.com/Ericismee/Azr/discussions/3")
-                }
-                Some(Action::ProjectSupport) => {
-                    azr_platform::launch::open("https://ericismee.github.io/Azr/")
+                    // Credit: the original project this edition is based on.
+                    azr_platform::launch::open("https://github.com/Ericismee/Azr")
                 }
                 Some(Action::Minimize) => {
                     let _ = ShowWindow(hwnd, SW_MINIMIZE);
@@ -3622,6 +3617,10 @@ unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> 
                     prefs::update(|s| s.menubar_desktop = !s.menubar_desktop)
                 }
                 Some(Action::TrayButton) => prefs::update(|s| s.menubar_tray = !s.menubar_tray),
+                Some(Action::WinKeySearch) => {
+                    // WM_PREFS re-syncs the Windows key hook in the shortcut controller.
+                    prefs::update(|s| s.win_key_search = !s.win_key_search)
+                }
                 Some(Action::DockOn) => prefs::update(|s| s.dock_enabled = !s.dock_enabled),
                 Some(Action::NotchOn) => prefs::update(|s| s.notch_enabled = !s.notch_enabled),
                 Some(Action::Refraction) => prefs::update(|s| s.refraction = !s.refraction),

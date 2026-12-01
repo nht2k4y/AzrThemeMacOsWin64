@@ -21,7 +21,7 @@ use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::HiDpi::GetDpiForWindow;
 use windows::Win32::UI::Input::KeyboardAndMouse::{
     GetKeyState, TrackMouseEvent, TME_LEAVE, TRACKMOUSEEVENT, VK_BACK, VK_CONTROL, VK_DELETE,
-    VK_DOWN, VK_ESCAPE, VK_LEFT, VK_RETURN, VK_RIGHT, VK_SPACE, VK_TAB, VK_UP,
+    VK_DOWN, VK_ESCAPE, VK_LEFT, VK_RETURN, VK_RIGHT, VK_SHIFT, VK_SPACE, VK_TAB, VK_UP,
 };
 use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::UI::Color;
@@ -112,6 +112,7 @@ enum HitKind {
 enum Run {
     Nothing,
     Open(String),
+    Admin(String),
     Action(&'static str),
     Copy(String),
 }
@@ -377,7 +378,12 @@ pub fn toggle_mode(mode: Mode) {
 }
 
 pub fn toggle_launchpad_from_windows_key() {
-    toggle_mode_with_fullscreen(Mode::Apps, true);
+    let mode = if prefs::get().win_key_search {
+        Mode::Search
+    } else {
+        Mode::Apps
+    };
+    toggle_mode_with_fullscreen(mode, true);
 }
 
 fn toggle_mode_with_fullscreen(mode: Mode, allow_fullscreen: bool) {
@@ -2396,6 +2402,23 @@ impl Spot {
         }
     }
 
+    /// Path of the selected row when Windows can show a menu or elevate it
+    /// (installed apps and files; not web, calculator, actions or clips).
+    fn shell_path(&self, i: usize) -> Option<String> {
+        self.rows
+            .get(i)
+            .filter(|r| matches!(r.kind, RKind::App | RKind::File))
+            .map(|r| r.path.clone())
+    }
+
+    /// Ctrl+Shift+Enter / Ctrl+Shift+click: run as administrator.
+    fn admin_run(&mut self) -> Run {
+        match self.shell_path(self.sel) {
+            Some(p) => Run::Admin(p),
+            None => self.take_run(),
+        }
+    }
+
     fn move_sel(&mut self, dx: i32, dy: i32) {
         let n = self.rows.len();
         if n == 0 {
@@ -2506,6 +2529,7 @@ fn perform(r: Run) {
     match r {
         Run::Nothing => {}
         Run::Open(p) => launch::open(&p),
+        Run::Admin(p) => azr_platform::shellmenu::run_as_admin(HWND::default(), &p),
         Run::Action(id) => run_action(id),
         Run::Copy(t) => {
             clipboard::copy_text(&t);
@@ -2564,6 +2588,36 @@ unsafe extern "system" fn ctl_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM)
 
 fn ctrl_down() -> bool {
     unsafe { (GetKeyState(VK_CONTROL.0 as i32) as u16 & 0x8000) != 0 }
+}
+
+fn shift_down() -> bool {
+    unsafe { (GetKeyState(VK_SHIFT.0 as i32) as u16 & 0x8000) != 0 }
+}
+
+/// Right-click on a result: show Windows' own context menu for it.
+fn show_row_menu(hwnd: HWND, x: f32, y: f32) {
+    let path = with_spot(|s| {
+        let i = s.hits.iter().find_map(|(r, k)| match k {
+            HitKind::Row(i) | HitKind::Cell(i) if hit(*r, x, y) => Some(*i),
+            _ => None,
+        })?;
+        let path = s.shell_path(i)?;
+        if s.sel != i {
+            s.sel = i;
+            s.render();
+        }
+        Some(path)
+    })
+    .flatten();
+    let Some(path) = path else { return };
+    let mut at = windows::Win32::Foundation::POINT::default();
+    unsafe {
+        let _ = windows::Win32::UI::WindowsAndMessaging::GetCursorPos(&mut at);
+    }
+    // No RefCell borrow is held here: the menu runs its own message loop.
+    if azr_platform::shellmenu::show(hwnd, &path, at, prefs::tr("Open file location")) {
+        close();
+    }
 }
 
 unsafe extern "system" fn spot_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
@@ -2726,7 +2780,11 @@ unsafe extern "system" fn spot_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM
                         s.finish_edit_key(true);
                         return Run::Nothing;
                     }
-                    s.take_run()
+                    if ctrl_down() && shift_down() {
+                        s.admin_run()
+                    } else {
+                        s.take_run()
+                    }
                 })
                 .unwrap_or(Run::Nothing);
                 if !matches!(run, Run::Nothing) {
@@ -2852,7 +2910,11 @@ unsafe extern "system" fn spot_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM
                     }
                     HitKind::Row(i) | HitKind::Cell(i) => {
                         s.sel = i;
-                        s.take_run()
+                        if ctrl_down() && shift_down() {
+                            s.admin_run()
+                        } else {
+                            s.take_run()
+                        }
                     }
                     HitKind::ShowMore(si) => {
                         if let Some(e) = s.expanded.get_mut(si) {
@@ -2905,6 +2967,15 @@ unsafe extern "system" fn spot_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM
                 perform(run);
             }
             LRESULT(0)
+        }
+        WM_RBUTTONUP => {
+            let (x, y) = ((lp.0 as i16) as f32, ((lp.0 >> 16) as i16) as f32);
+            show_row_menu(hwnd, x, y);
+            LRESULT(0)
+        }
+        WM_INITMENUPOPUP | WM_DRAWITEM | WM_MEASUREITEM | WM_MENUCHAR => {
+            azr_platform::shellmenu::handle_menu_msg(msg, wp, lp)
+                .unwrap_or_else(|| DefWindowProcW(hwnd, msg, wp, lp))
         }
         WM_ACTIVATE => {
             if (wp.0 & 0xFFFF) == 0 {

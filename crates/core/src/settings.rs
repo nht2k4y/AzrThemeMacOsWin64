@@ -359,6 +359,8 @@ pub struct Settings {
     pub main_display: u8,
     pub overview_alt_tab: bool,
     pub launchpad_key: u8,
+    /// A lone Windows key press opens Quick Search instead of the Start menu.
+    pub win_key_search: bool,
     pub shortcuts: [Option<crate::shortcuts::Chord>; 3],
     pub launchpad_icon: u8,
 }
@@ -443,6 +445,7 @@ impl Default for Settings {
             main_display: 0,
             overview_alt_tab: false,
             launchpad_key: 0,
+            win_key_search: false,
             shortcuts: [None; 3],
             launchpad_icon: 0,
         }
@@ -498,6 +501,9 @@ impl Settings {
                 "shortcut_overview" => s.shortcuts[2] = crate::shortcuts::Chord::parse(v),
                 "launchpad_key" => {
                     s.launchpad_key = v.parse::<u8>().ok().filter(|n| *n <= 2).unwrap_or(0);
+                }
+                "win_key_search" => {
+                    s.win_key_search = parse_bool(v).unwrap_or(s.win_key_search);
                 }
                 "quick_power_actions" => {
                     s.quick_power_actions = parse_bool(v).unwrap_or(s.quick_power_actions);
@@ -960,8 +966,8 @@ impl Settings {
             self.menu_logo, self.overview_alt_tab, self.menubar_desktop, self.menubar_tray
         ));
         text.push_str(&format!(
-            "launchpad_key={}\nlaunchpad_icon={}\n",
-            self.launchpad_key, self.launchpad_icon
+            "launchpad_key={}\nlaunchpad_icon={}\nwin_key_search={}\n",
+            self.launchpad_key, self.launchpad_icon, self.win_key_search
         ));
         for (name, shortcut) in ["shortcut_search", "shortcut_launchpad", "shortcut_overview"]
             .into_iter()
@@ -1477,6 +1483,13 @@ mod launchpad_pref_tests {
         let restored = Settings::parse(&settings.serialize());
         assert_eq!(restored.shortcuts, settings.shortcuts);
         assert_eq!(restored.launchpad_key, 2);
+        assert!(
+            !Settings::default().win_key_search,
+            "Windows key stays with Start by default"
+        );
+        let on = Settings::parse("win_key_search=true\n");
+        assert!(on.win_key_search);
+        assert!(Settings::parse(&on.serialize()).win_key_search);
         assert_eq!(Settings::parse("launchpad_key=2").shortcuts, [None; 3]);
     }
 

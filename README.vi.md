@@ -1,100 +1,92 @@
 <div align="center">
 <img src="./assets/brand/azr-liquid-glass.png" width="144" alt="Logo Azr">
-<h1>Azr</h1>
-<p>Tùy biến giao diện Windows 11.</p>
+<h1>Azr — bản tùy biến của Zane</h1>
+<p>Tùy biến giao diện Windows 11 theo phong cách macOS.</p>
 
 [English](README.md) · [Tiếng Việt](README.vi.md)
 
-[![Build](https://github.com/Ericismee/Azr/actions/workflows/ci.yml/badge.svg)](https://github.com/Ericismee/Azr/actions/workflows/ci.yml)
-[![Stars](https://img.shields.io/github/stars/Ericismee/Azr?style=flat)](https://github.com/Ericismee/Azr/stargazers)
-[![Forks](https://img.shields.io/github/forks/Ericismee/Azr?style=flat)](https://github.com/Ericismee/Azr/forks)
-[![Lượt tải](https://img.shields.io/github/downloads/Ericismee/Azr/total?style=flat&label=downloads)](https://github.com/Ericismee/Azr/releases)
+[![Build](https://github.com/nht2k4y/AzrThemeMacOsWin64/actions/workflows/ci.yml/badge.svg)](https://github.com/nht2k4y/AzrThemeMacOsWin64/actions/workflows/ci.yml)
 ![Windows 11](https://img.shields.io/badge/Windows-11-0078D4)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-64748b)](LICENSE.md)
 </div>
 
-Azr là ứng dụng tùy biến giao diện dành cho **Windows 11**, lấy cảm hứng từ macOS. Ứng dụng bổ sung Dock, Dynamic Island, thanh menu, bảng điều khiển nhanh và widget, đồng thời cho phép điều chỉnh giao diện theo nhu cầu sử dụng. Azr hỗ trợ tiếng Việt và tiếng Anh.
+> **Đây là bản fork cá nhân.** Azr do **[Ericismee](https://github.com/Ericismee)** phát triển; mã gốc ở **[github.com/Ericismee/Azr](https://github.com/Ericismee/Azr)**. Toàn bộ công sức và bản quyền của Azr thuộc về tác giả gốc. Repo này chỉ là bản **Zane** ([nht2k4y](https://github.com/nht2k4y)) chỉnh sửa lại theo sở thích cá nhân, không phải bản chính thức và không liên kết với tác giả.
 
-**[Tải bản mới nhất](https://github.com/Ericismee/Azr/releases/latest)** · [Ảnh giao diện](#ảnh-giao-diện) · [English](README.md) · [Khoe desktop của bạn](https://github.com/Ericismee/Azr/discussions/3)
+Azr là ứng dụng tùy biến giao diện dành cho **Windows 11**, lấy cảm hứng từ macOS: Dock, Dynamic Island, thanh menu, bảng điều khiển nhanh, widget, Launchpad và Tìm kiếm nhanh. Hỗ trợ tiếng Việt và tiếng Anh.
 
-## Tính năng chính
+## Những gì bản này thay đổi so với bản gốc
+
+- **Dock tách riêng các app web.** Ứng dụng web cài từ Chrome, Edge hoặc Brave (như Messenger) hiện thành biểu tượng riêng trên Dock, giống taskbar của Windows, thay vì bị gộp chung với trình duyệt.
+- **Phím Windows mở Tìm kiếm nhanh.** Có thêm tùy chọn *Cài đặt → Tìm kiếm nhanh → Phím Windows mở Tìm kiếm nhanh*. Khi bật, nhấn phím Win một mình sẽ mở ô tìm kiếm của Azr thay cho Start; các tổ hợp như Win+S, Win+X, Win+R vẫn hoạt động. Mặc định tắt.
+- **Menu chuột phải của Windows trong Tìm kiếm nhanh và Launchpad.** Chuột phải vào một app hoặc file sẽ hiện đúng menu của Windows: *Run as administrator*, *Open file location*, *Pin to Start*, *Uninstall*… Với file có thêm mục *Mở vị trí file*.
+- **Mở bằng quyền quản trị bằng phím tắt.** Nhấn **Ctrl+Shift+Enter** hoặc **Ctrl+Shift+click** vào kết quả để chạy app bằng quyền admin, giống Start của Windows.
+
+Mọi tính năng khác giữ nguyên như bản gốc.
+
+## Tính năng chính (từ bản gốc)
 
 - **Dock và Launchpad:** Truy cập ứng dụng thường dùng, xem danh sách ứng dụng, mở thư mục Tải xuống và Thùng rác. Dock hỗ trợ phóng to khi rê chuột và tùy chỉnh cách hiển thị biểu tượng.
-- **Dynamic Island:** Hiển thị đồng hồ và cung cấp không gian tương tác với nhạc, hẹn giờ và tệp. Bảng có thể mở rộng để thao tác rồi thu gọn khi không sử dụng.
-- **Thanh menu và điều khiển nhanh:** Theo dõi trạng thái hệ thống, truy cập các điều khiển âm thanh, hiển thị và kết nối. Có thể sắp xếp các điều khiển theo thói quen sử dụng.
-- **Widget màn hình nền:** Đặt đồng hồ, lịch, thông tin pin và mức sử dụng hệ thống trên desktop để theo dõi trực tiếp.
+- **Dynamic Island:** Hiển thị đồng hồ và cung cấp không gian tương tác với nhạc, hẹn giờ và tệp.
+- **Thanh menu và điều khiển nhanh:** Theo dõi trạng thái hệ thống, truy cập các điều khiển âm thanh, hiển thị và kết nối.
+- **Widget màn hình nền:** Đồng hồ, lịch, thông tin pin và mức sử dụng hệ thống.
 - **Tìm kiếm và quản lý cửa sổ:** Tìm ứng dụng, chuyển đổi cửa sổ và thiết lập hành động cho các góc màn hình.
-- **Tùy chỉnh giao diện:** Chọn chủ đề sáng hoặc tối, chất liệu kính, độ trong suốt, màu sắc và kiểu biểu tượng. Điều chỉnh hình dáng Dock, góc bo biểu tượng và logo trên thanh menu bằng biểu tượng có sẵn hoặc ảnh riêng.
+- **Tùy chỉnh giao diện:** Chủ đề sáng/tối, chất liệu kính, độ trong suốt, màu sắc, kiểu biểu tượng, hình dáng Dock và logo thanh menu.
 
 ## Ảnh giao diện
 
 <details>
-<summary>Nhấn để xem ảnh</summary>
+<summary>Nhấn để xem ảnh (ảnh của bản gốc)</summary>
 
 <p align="center">
 <a href="docs/assets/settings-appearance.png"><img src="docs/assets/settings-appearance-preview.jpg" alt="Cài đặt giao diện Azr"></a>
-<br><em>Hình 1. Giao diện cài đặt Azr trên desktop.</em>
+<br><em>Hình 1. Giao diện cài đặt Azr.</em>
 </p>
 
 <p align="center">
 <a href="docs/assets/quick-controls.png"><img src="docs/assets/quick-controls-preview.jpg" alt="Bảng điều khiển nhanh"></a>
-<br><em>Hình 2. Bảng điều khiển nhanh của Azr.</em>
+<br><em>Hình 2. Bảng điều khiển nhanh.</em>
 </p>
 
 <p align="center">
 <a href="docs/assets/dynamic-island-media.png"><img src="docs/assets/dynamic-island-media-preview.jpg" alt="Dynamic Island"></a>
-<br><em>Hình 3. Dynamic Island trên desktop.</em>
+<br><em>Hình 3. Dynamic Island.</em>
 </p>
 
 <p align="center">
 <a href="docs/assets/launchpad.png"><img src="docs/assets/launchpad-preview.jpg" alt="Launchpad"></a>
-<br><em>Hình 4. Launchpad cùng các ứng dụng trên máy.</em>
+<br><em>Hình 4. Launchpad.</em>
 </p>
 
 <p align="center">
 <a href="docs/assets/quick-search.png"><img src="docs/assets/quick-search-preview.jpg" alt="Tìm kiếm nhanh"></a>
-<br><em>Hình 5. Màn hình Tìm kiếm nhanh của Azr.</em>
+<br><em>Hình 5. Tìm kiếm nhanh.</em>
 </p>
 
 </details>
 
-*Bạn tùy biến Azr thế nào? [Chia sẻ ảnh desktop của bạn](https://github.com/Ericismee/Azr/discussions/3).*
-## Mức sử dụng tài nguyên
+## Cài đặt và sử dụng
 
-![Tiến trình Azr trong Task Manager](docs/assets/process-memory.png)
+Bản này được dùng dưới dạng **tự build từ mã nguồn** (xem [hướng dẫn build](docs/BUILD.md)). Nếu repo có mục [Releases](https://github.com/nht2k4y/AzrThemeMacOsWin64/releases), bạn có thể tải bản portable ở đó: giải nén toàn bộ file ZIP rồi mở `azr.exe`.
 
-Trong ảnh Task Manager này, Azr hiển thị **6,6 MB** bộ nhớ và **0,1% CPU**; tiến trình hỗ trợ khôi phục hiển thị **0,6 MB** và **0% CPU**—tổng khoảng **7,2 MB tại lúc chụp**. Đây là một lần quan sát, không phải benchmark hay yêu cầu cố định. Mức dùng thay đổi theo cấu hình và hoạt động; số hiển thị không bao gồm mọi chi phí bộ nhớ đồ họa hoặc hệ thống. Dung lượng tải về khác với RAM khi chạy.
+Lưu ý:
 
-## Tải và sử dụng
-
-Chọn bộ cài theo phiên bản Windows đang dùng. Các liên kết luôn trỏ đến [bản chính thức mới nhất](https://github.com/Ericismee/Azr/releases/latest).
-
-- **[Bộ cài Windows 11 x64](https://github.com/Ericismee/Azr/releases/latest/download/Azr-Setup-Windows11-x64.exe)** dành cho người dùng Windows 11.
-- **[Bộ cài Windows 10 22H2 x64](https://github.com/Ericismee/Azr/releases/latest/download/Azr-Setup-Windows10-x64.exe)** là bản thử tương thích cho build 19045. Vẫn cần kiểm thử trên Windows 10 thật.
-- **[Bản portable x64](https://github.com/Ericismee/Azr/releases/latest/download/Azr-Windows-x64-Portable.zip)** gồm hai EXE, DLL, font và logo. Giải nén toàn bộ ZIP rồi mở `azr.exe`.
-
-Hai bộ cài có sẵn các DLL Visual C++ cần thiết và cài cho tài khoản hiện tại tại `%LOCALAPPDATA%\Programs\Azr`. Các gói dành cho máy Intel hoặc AMD x64. EXE chưa được ký số. Dùng [`SHA256SUMS.txt`](https://github.com/Ericismee/Azr/releases/latest/download/SHA256SUMS.txt) để đối chiếu tệp tải về. Xem [hướng dẫn tự build](docs/BUILD.md).
+- File EXE **chưa được ký số**. Windows (Smart App Control / SmartScreen) có thể chặn hoặc cảnh báo khi chạy.
+- Nút **Kiểm tra cập nhật** trong Azr lấy bản mới từ [Releases của repo này](https://github.com/nht2k4y/AzrThemeMacOsWin64/releases).
 
 ## Cấu hình và quyền riêng tư
 
-Tự khởi động, thay thế thanh tác vụ, lịch sử bảng nhớ tạm, lời bài hát trực tuyến và chia sẻ tệp nội bộ đều **mặc định tắt**. Thiết lập lưu tại `%APPDATA%\Azr`. Tiến trình đi kèm hỗ trợ khôi phục thanh tác vụ khi bật chế độ thay thế và Azr dừng bất thường.
+Tự khởi động, thay thế thanh tác vụ, lịch sử bảng nhớ tạm, lời bài hát trực tuyến, chia sẻ tệp nội bộ và tùy chọn phím Windows đều **mặc định tắt**. Thiết lập lưu tại `%APPDATA%\Azr`. Tiến trình đi kèm giúp khôi phục thanh tác vụ khi bật chế độ thay thế mà Azr dừng bất thường.
 
-Lời bài hát trực tuyến dùng dịch vụ bên ngoài. Chia sẻ tệp nội bộ dùng HTTP không mã hóa, nên chỉ bật trên mạng tin cậy. Bạn có thể thử lần đầu trong Windows Sandbox. Để gỡ bản cài đặt, dùng Settings → Apps → Installed apps → Azr của Windows. Với bản portable, tắt tự khởi động, thoát ứng dụng rồi xóa thư mục giải nén. Xóa riêng hồ sơ nếu muốn bỏ cả thiết lập.
+Lời bài hát trực tuyến dùng dịch vụ bên ngoài. Chia sẻ tệp nội bộ dùng HTTP không mã hóa, nên chỉ bật trên mạng tin cậy. Với bản portable, muốn gỡ thì tắt tự khởi động, thoát ứng dụng rồi xóa thư mục giải nén; xóa thêm `%APPDATA%\Azr` nếu muốn bỏ cả thiết lập.
 
-## Phản hồi và đóng góp
+## Báo lỗi
 
-Đăng ảnh và chia sẻ cách tùy biến trong mục [Khoe desktop Azr](https://github.com/Ericismee/Azr/discussions/3). Bạn có thể đặt câu hỏi và góp ý tại [Discussions](https://github.com/Ericismee/Azr/discussions) hoặc mở [Issue](https://github.com/Ericismee/Azr/issues) để báo lỗi có thể tái hiện.
+Báo lỗi hoặc góp ý tại [Issues của repo này](https://github.com/nht2k4y/AzrThemeMacOsWin64/issues).
 
-Nếu bạn thích dùng Azr, hãy tặng repo một sao để dễ tìm lại trên GitHub.
+## Giấy phép và ghi công
 
-[![Lịch sử sao](https://api.star-history.com/svg?repos=Ericismee/Azr&type=Date)](https://www.star-history.com/#Ericismee/Azr&Date)
+- Azr © [Ericismee](https://github.com/Ericismee) — mã gốc: [github.com/Ericismee/Azr](https://github.com/Ericismee/Azr).
+- Bản chỉnh sửa này do Zane ([nht2k4y](https://github.com/nht2k4y)) thực hiện, phát hành theo cùng giấy phép **[PolyForm Noncommercial 1.0.0](LICENSE.md)**: chỉ dùng cho mục đích **phi thương mại**. Khi chia sẻ lại, phải kèm theo giấy phép này.
+- [Thành phần bên thứ ba](legal/THIRD-PARTY-LICENSES.md).
 
-## Giấy phép
-
-[PolyForm Noncommercial 1.0.0](LICENSE.md) · [Thành phần bên thứ ba](legal/THIRD-PARTY-LICENSES.md)
-
-Azr là dự án độc lập dành cho Windows, không liên kết với Apple hay Microsoft. Hiệu ứng kính được triển khai riêng trên Windows.
-
-<p align="center">
-  <a href="https://ericismee.github.io/Azr/"><img src="docs/assets/buy-me-a-coffee.svg" width="280" alt="Buy me a coffee — Support Azr"></a>
-</p>
+Azr là dự án độc lập dành cho Windows, không liên kết với Apple hay Microsoft.

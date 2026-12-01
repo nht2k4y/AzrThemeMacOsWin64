@@ -3,10 +3,15 @@
 Requires Windows 11 x64, stable Rust, Visual Studio C++ x64 Build Tools, and the Windows SDK.
 
 ```powershell
-git clone https://github.com/Ericismee/Azr.git
-cd Azr
+git clone https://github.com/nht2k4y/AzrThemeMacOsWin64.git
+cd AzrThemeMacOsWin64
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\build.ps1
 ```
+
+This is Zane's personal edition of Azr. The original project is [Ericismee/Azr](https://github.com/Ericismee/Azr).
+
+`Set-ExecutionPolicy -Scope Process` only allows the build script in the current PowerShell window. Do not redirect the script's output with `*>` in Windows PowerShell 5.1: cargo warnings are then treated as errors and stop the build. To capture a log, run `cargo test --locked --workspace *> test-log.txt` on its own instead.
 
 The script tests the locked workspace, builds release binaries, and packages a portable ZIP with SHA-256 hashes in `dist`. It does not launch or install Azr.
 
@@ -15,7 +20,7 @@ cargo fmt --all -- --check
 cargo test --locked --workspace
 ```
 
-Tiếng Việt: Cần Windows 11 x64, Rust stable, công cụ C++ x64 của Visual Studio Build Tools và Windows SDK. Chạy các lệnh trên bằng PowerShell ở thư mục dự án. Script kiểm thử, build và đóng gói vào `dist`, không tự mở hay cài ứng dụng.
+Tiếng Việt: Cần Windows 11 x64, Rust stable, công cụ C++ x64 của Visual Studio Build Tools và Windows SDK. Chạy các lệnh trên bằng PowerShell ở thư mục dự án. Script kiểm thử, build và đóng gói vào `dist`, không tự mở hay cài ứng dụng. Đây là bản tùy biến của Zane; dự án gốc là [Ericismee/Azr](https://github.com/Ericismee/Azr). Lệnh `Set-ExecutionPolicy -Scope Process` chỉ cho phép chạy script trong cửa sổ PowerShell hiện tại. Không thêm `*>` để ghi log khi chạy `build.ps1` trên Windows PowerShell 5.1, vì cảnh báo của cargo sẽ bị coi là lỗi và làm dừng build; muốn ghi log thì chạy riêng `cargo test --locked --workspace *> test-log.txt`.
 
 ## Installer packaging
 
