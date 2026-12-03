@@ -31,6 +31,49 @@ const T_TICK: usize = 1;
 const T_REMOVE: usize = 2;
 const T_GCLOSE: usize = 3;
 const T_SNAP: usize = 4;
+/// Re-check the desktop's z-order shortly after the foreground window changes.
+const T_DESKTOP: usize = 5;
+
+/// Widgets are raised above the desktop window while Show Desktop (Win+D)
+/// has brought it in front of every app; otherwise they rest at the bottom.
+static RAISED: AtomicBool = AtomicBool::new(false);
+/// Show Desktop may still be animating when the foreground changes, so the
+/// check is retried a few times before giving up.
+static DESKTOP_TRIES: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
+
+fn rest_z() -> HWND {
+    // Show Desktop can lift the desktop into the topmost band, so widgets go
+    // topmost while it is showing (as Rainmeter does), and back to the bottom
+    // (which also clears topmost) as soon as an app takes over.
+    if RAISED.load(Ordering::Relaxed) {
+        HWND_TOPMOST
+    } else {
+        HWND_BOTTOM
+    }
+}
+
+fn class_of(h: HWND) -> String {
+    let mut buf = [0u16; 64];
+    let n = unsafe { GetClassNameW(h, &mut buf) }.max(0) as usize;
+    String::from_utf16_lossy(&buf[..n])
+}
+
+fn noop() {}
+
+fn on_window_event(event: u32, _hwnd: isize) {
+    if event == azr_platform::wins::tracker::EV_FOREGROUND {
+        DESKTOP_TRIES.store(0, Ordering::Relaxed);
+        // Lower quickly when an app comes forward; give Show Desktop a moment.
+        let delay = if RAISED.load(Ordering::Relaxed) {
+            10
+        } else {
+            150
+        };
+        with(|m| unsafe {
+            SetTimer(Some(m.ctl), T_DESKTOP, delay, None);
+        });
+    }
+}
 const SNAP_MS: f32 = 220.0;
 const CMD_EDIT: usize = 1;
 const CMD_REMOVE: usize = 2;
@@ -349,6 +392,8 @@ pub fn init(comp: &Compositor, first_launch: bool) -> windows_core::Result<()> {
         });
         prefs::listen(ctl);
         SetTimer(Some(ctl), T_TICK, 1000, None);
+        azr_platform::wins::tracker::install(noop);
+        azr_platform::wins::tracker::install_fx(on_window_event);
     }
     with(|m| m.load(first_launch));
     Ok(())
@@ -382,6 +427,58 @@ impl Mgr {
                 widget.popup.show();
             } else {
                 widget.popup.hide();
+            }
+        }
+    }
+
+    /// Keep widgets visible when Show Desktop raises the desktop window above
+    /// all apps, and put them back at the bottom once an app takes over.
+    fn follow_desktop(&mut self) {
+        unsafe {
+            let _ = KillTimer(Some(self.ctl), T_DESKTOP);
+        }
+        if self.drag.is_some() || self.snap.is_some() {
+            return;
+        }
+        let fg = unsafe { GetForegroundWindow() };
+        let mut pid = 0u32;
+        unsafe {
+            GetWindowThreadProcessId(fg, Some(&mut pid));
+        }
+        if fg.0.is_null() || pid == std::process::id() {
+            return;
+        }
+        let class = class_of(fg);
+        let fg = fg.0 as isize;
+        let desktop = azr_platform::wins::focus::is_desktop(fg);
+        let raise = desktop && azr_platform::wins::overlap::desktop_on_top(fg);
+        if desktop || RAISED.load(Ordering::Relaxed) {
+            log::line(
+                "widgets",
+                &format!("foreground={class} desktop={desktop} on_top={raise}"),
+            );
+        }
+        if desktop && !raise && DESKTOP_TRIES.fetch_add(1, Ordering::Relaxed) < 3 {
+            unsafe {
+                SetTimer(Some(self.ctl), T_DESKTOP, 200, None);
+            }
+            return;
+        }
+        if !raise && !RAISED.load(Ordering::Relaxed) {
+            return;
+        }
+        RAISED.store(raise, Ordering::Relaxed);
+        for widget in &self.list {
+            unsafe {
+                let _ = SetWindowPos(
+                    widget.popup.hwnd,
+                    Some(rest_z()),
+                    0,
+                    0,
+                    0,
+                    0,
+                    SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
+                );
             }
         }
     }
@@ -589,7 +686,7 @@ impl Mgr {
         unsafe {
             let _ = SetWindowPos(
                 popup.hwnd,
-                Some(HWND_BOTTOM),
+                Some(rest_z()),
                 0,
                 0,
                 0,
@@ -1375,7 +1472,7 @@ impl Mgr {
         let m = (MARGIN * self.dpi) as i32;
         let w = &self.list[i];
         unsafe {
-            let after = if topmost { HWND_TOPMOST } else { HWND_BOTTOM };
+            let after = if topmost { HWND_TOPMOST } else { rest_z() };
             let _ = SetWindowPos(
                 w.popup.hwnd,
                 Some(after),
@@ -1589,7 +1686,7 @@ impl Mgr {
             unsafe {
                 let _ = SetWindowPos(
                     h,
-                    Some(HWND_BOTTOM),
+                    Some(rest_z()),
                     to.0 - m,
                     to.1 - m,
                     0,
@@ -2103,6 +2200,9 @@ unsafe extern "system" fn ctl_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM)
                 T_SNAP => {
                     with(|m| m.step_snap());
                 }
+                T_DESKTOP => {
+                    with(|m| m.follow_desktop());
+                }
                 _ => {}
             }
             LRESULT(0)
@@ -2155,7 +2255,9 @@ unsafe extern "system" fn widget_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPAR
             let p = lp.0 as *mut WINDOWPOS;
             if !p.is_null() && !FLOAT.load(Ordering::Relaxed) && (*p).flags.0 & SWP_NOZORDER.0 == 0
             {
-                (*p).hwndInsertAfter = HWND_BOTTOM;
+                // Pin widgets to the bottom, or just above the desktop while
+                // Show Desktop has raised it (see Mgr::follow_desktop).
+                (*p).hwndInsertAfter = rest_z();
             }
             DefWindowProcW(hwnd, msg, wp, lp)
         }

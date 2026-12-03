@@ -8,8 +8,9 @@ use windows::Win32::Graphics::Gdi::{
     MONITOR_DEFAULTTONULL, MONITOR_DEFAULTTOPRIMARY,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    GetClassNameW, GetWindowLongW, GetWindowRect, GetWindowThreadProcessId, IsIconic,
-    IsWindowVisible, IsZoomed, GWL_EXSTYLE, GWL_STYLE, WS_CAPTION, WS_EX_TOOLWINDOW, WS_THICKFRAME,
+    GetAncestor, GetClassNameW, GetWindow, GetWindowLongW, GetWindowRect, GetWindowThreadProcessId,
+    IsIconic, IsWindowVisible, IsZoomed, GA_ROOT, GWL_EXSTYLE, GWL_STYLE, GW_HWNDPREV, WS_CAPTION,
+    WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_THICKFRAME,
 };
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -65,6 +66,47 @@ pub fn visible_on_display(hwnd: isize, display: RECT) -> bool {
             && !IsIconic(hwnd).as_bool()
             && !super::enumerate::cloaked(hwnd.0 as isize)
             && frame_rect(hwnd).is_some_and(|frame| intersects(display, frame))
+    }
+}
+
+/// An ordinary app window that would cover the desktop: visible, not
+/// minimized, not always-on-top, not a tool window, not cloaked, not part of
+/// the shell and not one of Azr's own windows.
+unsafe fn ordinary_window(h: HWND, own: u32) -> bool {
+    unsafe {
+        if !IsWindowVisible(h).as_bool() || IsIconic(h).as_bool() {
+            return false;
+        }
+        let ex = GetWindowLongW(h, GWL_EXSTYLE) as u32;
+        if ex & (WS_EX_TOPMOST.0 | WS_EX_TOOLWINDOW.0) != 0 {
+            return false;
+        }
+        let mut pid = 0u32;
+        GetWindowThreadProcessId(h, Some(&mut pid));
+        if pid == own || super::enumerate::cloaked(h.0 as isize) || is_shell_class(&class_of(h)) {
+            return false;
+        }
+        frame_rect(h).is_some_and(|r| r.right - r.left >= 50 && r.bottom - r.top >= 50)
+    }
+}
+
+/// True when no ordinary app window sits above the desktop window `desktop`
+/// in the z-order — e.g. right after Show Desktop (Win+D) brought it forward.
+pub fn desktop_on_top(desktop: isize) -> bool {
+    unsafe {
+        let root = GetAncestor(HWND(desktop as *mut _), GA_ROOT);
+        if root.0.is_null() {
+            return false;
+        }
+        let own = std::process::id();
+        let mut h = GetWindow(root, GW_HWNDPREV).unwrap_or_default();
+        while !h.0.is_null() {
+            if ordinary_window(h, own) {
+                return false;
+            }
+            h = GetWindow(h, GW_HWNDPREV).unwrap_or_default();
+        }
+        true
     }
 }
 
